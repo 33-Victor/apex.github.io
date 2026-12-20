@@ -29,8 +29,8 @@ html { scroll-behavior: smooth; }
 
 body {
   background:
-    linear-gradient(rgba(9,9,9,0.78), rgba(9,9,9,0.78)),
-    url('../imagen_fondo.png') center center / cover no-repeat fixed;
+    linear-gradient(rgba(9,9,9,0.72), rgba(9,9,9,0.72)),
+    url('fondo-apex.jpg') center center / cover no-repeat fixed;
   background-color: var(--c-void);
   color: var(--c-light);
   font-family: var(--font-body);
