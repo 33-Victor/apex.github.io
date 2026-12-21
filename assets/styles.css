@@ -39,44 +39,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Custom cursor */
-.cursor {
-  position: fixed;
-  display: none;
-  width: 10px;
-  height: 10px;
-  background: var(--c-red);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s ease, background 0.2s;
-  mix-blend-mode: difference;
-}
-.cursor-ring {
-  position: fixed;
-  display: none;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(232,52,28,0.5);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  transform: translate(-50%, -50%);
-  transition: transform 0.15s ease, width 0.2s, height 0.2s, border-color 0.2s;
-}
-
-/* El cursor personalizado solo se activa con un ratón real.
-   En pantallas táctiles se restaura siempre el cursor nativo. */
-@media (hover: hover) and (pointer: fine) {
-  body { cursor: none; }
-  .cursor, .cursor-ring { display: block; }
-}
-@media (hover: none), (pointer: coarse) {
-  *, *::before, *::after { cursor: auto !important; }
-  a, button { cursor: pointer !important; }
-}
-
 /* NAV */
 nav {
   position: fixed;
@@ -231,7 +193,7 @@ h1 .line-sub {
   padding: 1rem 2rem;
   text-decoration: none;
   transition: background 0.2s;
-  cursor: none;
+  cursor: pointer;
   display: inline-block;
   border: none;
 }
@@ -245,7 +207,7 @@ h1 .line-sub {
   text-decoration: none;
   border-bottom: 1px solid var(--c-fog);
   padding-bottom: 2px;
-  cursor: none;
+  cursor: pointer;
   transition: color 0.2s, border-color 0.2s;
 }
 .btn-secondary:hover { color: var(--c-white); border-color: var(--c-silver); }
@@ -258,7 +220,7 @@ h1 .line-sub {
   color: var(--c-red);
   padding: 1rem 2.5rem;
   text-decoration: none;
-  cursor: none;
+  cursor: pointer;
   display: inline-block;
   transition: transform 0.2s;
 }
@@ -1020,7 +982,7 @@ h3 {
   justify-content: space-between;
   gap: 1rem;
   align-items: center;
-  cursor: none;
+  cursor: pointer;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   letter-spacing: 0.05em;

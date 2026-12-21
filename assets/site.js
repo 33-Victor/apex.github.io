@@ -39,34 +39,6 @@
     });
   }
 
-  // ── CURSOR (solo ratón real) ────────────────────────────
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const cursor = document.getElementById('cursor');
-    const ring = document.getElementById('cursor-ring');
-    if (cursor && ring) {
-      let mx = -200, my = -200, rx = -200, ry = -200;
-      document.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
-      (function animateCursor() {
-        cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
-        rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
-        ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-        requestAnimationFrame(animateCursor);
-      })();
-      document.querySelectorAll('a, button').forEach((el) => {
-        el.addEventListener('mouseenter', () => {
-          cursor.style.transform = 'translate(-50%,-50%) scale(2)';
-          ring.style.width = '60px'; ring.style.height = '60px';
-          ring.style.borderColor = 'rgba(232,52,28,0.8)';
-        });
-        el.addEventListener('mouseleave', () => {
-          cursor.style.transform = 'translate(-50%,-50%) scale(1)';
-          ring.style.width = '36px'; ring.style.height = '36px';
-          ring.style.borderColor = 'rgba(232,52,28,0.5)';
-        });
-      });
-    }
-  }
-
   // ── REVEAL AL HACER SCROLL ──────────────────────────────
   const reveals = document.querySelectorAll('.reveal');
   if (reveals.length) {
