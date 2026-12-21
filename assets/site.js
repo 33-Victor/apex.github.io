@@ -146,17 +146,24 @@
       return m + ':' + s.padStart(6, '0');
     }
 
+    const setText = (el, val) => {
+      if (el && el.textContent !== val) el.textContent = val;
+    };
+    const setBar = (el, ratio) => {
+      if (el) el.style.transform = 'scaleX(' + clamp(ratio, 0, 1).toFixed(3) + ')';
+    };
+
     function updateHUD(d) {
       if (!d) return;
-      if (HUD.speed && d.speed != null)       HUD.speed.textContent    = String(Math.round(d.speed)).padStart(3, '0');
-      if (HUD.rpm && d.rpm != null)           HUD.rpm.textContent      = Math.round(d.rpm);
-      if (HUD.throttle && d.throttle != null) HUD.throttle.style.width = clamp(d.throttle * 100, 0, 100) + '%';
-      if (HUD.brake && d.brake != null)       HUD.brake.style.width    = clamp(d.brake * 100, 0, 100) + '%';
-      if (HUD.steering && d.steering != null) HUD.steering.style.width = clamp((d.steering + 1) / 2 * 100, 0, 100) + '%';
-      if (HUD.clutch && d.clutch != null)     HUD.clutch.style.width   = clamp(d.clutch * 100, 0, 100) + '%';
-      if (HUD.lap && d.currentLap != null)    HUD.lap.textContent      = fmtLap(d.currentLap);
-      if (HUD.gear && d.gear != null)         HUD.gear.textContent     = d.gear === 0 ? 'N' : (d.gear === -1 ? 'R' : d.gear);
-      if (HUD.circuit && d.circuit != null)   HUD.circuit.textContent  = d.circuit;
+      if (d.speed != null)      setText(HUD.speed, String(Math.round(d.speed)).padStart(3, '0'));
+      if (d.rpm != null)        setText(HUD.rpm, String(Math.round(d.rpm)));
+      if (d.throttle != null)   setBar(HUD.throttle, d.throttle);
+      if (d.brake != null)      setBar(HUD.brake, d.brake);
+      if (d.steering != null)   setBar(HUD.steering, (d.steering + 1) / 2);
+      if (d.clutch != null)     setBar(HUD.clutch, d.clutch);
+      if (d.currentLap != null) setText(HUD.lap, fmtLap(d.currentLap));
+      if (d.gear != null)       setText(HUD.gear, String(d.gear === 0 ? 'N' : (d.gear === -1 ? 'R' : d.gear)));
+      if (d.circuit != null)    setText(HUD.circuit, d.circuit);
     }
 
     const demoLap = [
@@ -208,11 +215,19 @@
     let conn = 'demo';
     let demoT = 0;
     let lastTick = performance.now();
+    let hudVisible = true;
+
+    if ('IntersectionObserver' in window && HUD.speed) {
+      const hudObs = new IntersectionObserver((entries) => {
+        hudVisible = entries[0].isIntersecting;
+      });
+      hudObs.observe(HUD.speed);
+    }
 
     function tick(now) {
       const dt = (now - lastTick) / 1000;
       lastTick = now;
-      if (conn !== 'live' && !reduceMotion) {
+      if (conn !== 'live' && !reduceMotion && hudVisible) {
         demoT += dt;
         updateHUD(demoState(demoT));
       }

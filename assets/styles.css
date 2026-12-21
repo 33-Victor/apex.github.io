@@ -25,18 +25,29 @@
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background-color: var(--c-void); }
 
 body {
-  background:
-    linear-gradient(rgba(9,9,9,0.72), rgba(9,9,9,0.72)),
-    url('fondo-apex.jpg') center center / cover no-repeat fixed;
-  background-color: var(--c-void);
+  background: transparent;
   color: var(--c-light);
   font-family: var(--font-body);
   font-size: 18px;
   line-height: 1.7;
   overflow-x: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(9,9,9,0.72), rgba(9,9,9,0.72)),
+    url('fondo-apex.jpg') center center / cover no-repeat;
+  transform: translateZ(0);
 }
 
 /* NAV */
@@ -51,6 +62,7 @@ nav {
   border-bottom: 1px solid rgba(255,255,255,0.04);
   background: rgba(9,9,9,0.85);
   backdrop-filter: blur(12px);
+  transform: translateZ(0);
 }
 .nav-logo {
   font-family: var(--font-display);
@@ -311,10 +323,12 @@ h1 .line-sub {
   overflow: hidden;
   white-space: nowrap;
   padding: 0.6rem 0;
+  contain: layout paint;
 }
 .ticker-inner {
   display: inline-block;
   animation: ticker 20s linear infinite;
+  will-change: transform;
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.15em;
@@ -563,9 +577,12 @@ h3 {
 .hud-bar-fill {
   position: absolute;
   top: 0; left: 0;
+  width: 100% !important;
   height: 100%;
   background: var(--c-red);
-  transition: width 0.12s linear;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 .hud-bar-fill.cyan { background: var(--c-cyan); }
 .hud-bottom {
